@@ -1,0 +1,95 @@
+/**
+ * Theme: Frosted Horizontal Jujutsu
+ * Fixed: HorizontalServerList + RadialStatus conflict
+ * Author: You
+ */
+
+/* ===================== IMPORTS ===================== */
+@import url("https://discordstyles.github.io/FrostedGlass/dist/FrostedGlass.css");
+@import url("https://discordstyles.github.io/RadialStatus/dist/RadialStatus.css");
+@import url("https://discordstyles.github.io/HorizontalServerList/HorizontalServerList.css");
+
+/* ===================== ROOT CONFIG ===================== */
+:root {
+  /* ===== Background ===== */
+  --background-image: url("https://vsthemes.org/uploads/posts/2021-07/1625771016_1144151.webp");
+  --background-image-blur: 0px;
+  --background-image-size: cover;
+  --background-image-position: center center;
+
+  --popout-modal-image: url("https://vsthemes.org/uploads/posts/2021-07/1625771016_1144151.webp");
+  --popout-modal-blur: 5px;
+  --popout-modal-size: cover;
+  --popout-modal-position: center center;
+
+  --home-button-image: url("https://vsthemes.org/uploads/posts/2021-07/1625771016_1144151.webp");
+  --home-button-size: cover;
+  --home-button-position: center center;
+
+  /* ===== Brightness ===== */
+  --serverlist-brightness: 0.7;
+  --left-brightness: 0.7;
+  --middle-brightness: 0.6;
+  --right-brightness: 0;
+  --popout-modal-brightness: 0.7;
+
+  /* ===== Colors ===== */
+  --gradient-primary: 148,187,233,100;
+  --gradient-secondary: 2,0,36,100;
+  --gradient-direction: 320deg;
+  --tint-colour: 255,51,159;
+  --tint-brightness: 0;
+  --link-colour: #46c5ff;
+  --scrollbar-colour: rgba(255,255,255,0.05);
+
+  /* ===== Layout ===== */
+  --window-padding: 5px;
+  --window-roundness: 20px;
+  --font: "Whitney";
+  --show-gift-gif-buttons: none;
+
+  /* ===== Horizontal Server List ===== */
+  --custom-guild-list-width: 72px;
+  --HSL-server-direction: row;
+  --HSL-server-alignment: center;
+  --HSL-server-icon-size: 42px;
+  --HSL-server-spacing: 15px;
+
+  /* ===== RadialStatus ===== */
+  --rs-small-spacing: 1px;
+  --rs-large-spacing: 3px;
+  --rs-width: 3px;
+  --rs-avatar-shape: 50%;
+  --rs-online-color: #43b581;
+  --rs-idle-color: #faa61a;
+  --rs-dnd-color: #f04747;
+  --rs-offline-color: #636b75;
+  --rs-streaming-color: #643da7;
+  --rs-invisible-color: #747f8d;
+}
+
+/* ===================== FIXES ===================== */
+
+/* --- FIX: RadialStatus breaks on rotated server list --- */
+/* Disable RadialStatus ONLY on server icons */
+#app-mount ._6e9f8dce4cc18de3-wrapper .rs-circle,
+#app-mount ._6e9f8dce4cc18de3-wrapper .rs-mask {
+  display: none !important;
+}
+
+/* Keep RadialStatus everywhere else (DMs, members, friends) */
+#app-mount .member__5d473 .rs-circle,
+#app-mount .privateChannels__93473 .rs-circle {
+  display: block !important;
+}
+
+/* --- Fix server icon alignment after rotation --- */
+#app-mount ._6e9f8dce4cc18de3-wrapper {
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Prevent tooltip weird rotation --- */
+#app-mount .tooltip__382e7 {
+  transform: rotate(90deg);
+}
